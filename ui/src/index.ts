@@ -1,3 +1,6 @@
+// Keep the layer order declaration ahead of every UnoCSS chunk.
+// organize-imports-ignore
+import './styles/layers.css';
 import { consoleApiClient, type ListedPost } from '@halo-dev/api-client';
 import { Dialog, VDropdownDivider, VDropdownItem, VLoading } from '@halo-dev/components';
 import { definePlugin, utils } from '@halo-dev/ui-shared';

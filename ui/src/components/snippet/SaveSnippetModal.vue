@@ -266,7 +266,7 @@ onMounted(fetchSnippets);
         </VButton>
         <VButton
           class=":uno: w-full sm:w-auto"
-          color="neutral"
+          color="primary"
           :loading="saving"
           :disabled="saving || loadingSnippets"
           @click="form?.submit()"

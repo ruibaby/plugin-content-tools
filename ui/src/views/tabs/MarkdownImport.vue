@@ -8,6 +8,8 @@ import { consoleApiClient, type Attachment, type PostRequest } from '@halo-dev/a
 import {
   VAlert,
   VButton,
+  VCard,
+  VEmpty,
   VEntity,
   VEntityContainer,
   VEntityField,
@@ -272,8 +274,8 @@ function handleClearImages() {
 const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert', true);
 </script>
 <template>
-  <div>
-    <div v-if="showAlert" class=":uno: mb-5 w-full lg:w-1/2">
+  <div class=":uno: p-4">
+    <div v-if="showAlert" class=":uno: mb-4">
       <VAlert title="提示" @close="showAlert = false">
         <template #description>
           <ul class=":uno: ml-2 list-disc list-inside space-y-1">
@@ -333,7 +335,7 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
       />
     </VSpace>
 
-    <div class=":uno: mt-5">
+    <div class=":uno: mt-5 flex flex-col gap-4">
       <FormKit
         v-model="convertToHtml"
         type="checkbox"
@@ -341,9 +343,7 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
         :disabled="isBusy"
         help="可能出现格式不兼容的问题，建议谨慎使用"
       ></FormKit>
-    </div>
 
-    <div class=":uno: mt-3">
       <FormKit
         v-model="publishAfterImport"
         type="checkbox"
@@ -354,8 +354,8 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
     </div>
 
     <div v-if="tasks.length > 0" class=":uno: mt-5 space-y-4">
-      <div class=":uno: flex items-center justify-between">
-        <div class=":uno: h-7 flex items-center gap-3 text-sm text-foreground-muted">
+      <div class=":uno: flex flex-wrap items-center justify-between gap-3">
+        <div class=":uno: min-h-7 flex flex-wrap items-center gap-3 text-sm text-foreground-muted">
           <span>
             总计: <b class=":uno: text-foreground">{{ tasks.length }}</b>
           </span>
@@ -385,7 +385,7 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
             重试所有
           </VButton>
           <VButton
-            color="neutral"
+            color="primary"
             :loading="isBusy"
             :disabled="stats.pending === 0"
             @click="resume"
@@ -395,7 +395,7 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
         </VSpace>
       </div>
 
-      <div class=":uno: rounded-base overflow-hidden border">
+      <VCard variant="soft" flush>
         <VEntityContainer>
           <VEntity v-for="task in tasks" :key="task.id">
             <template #start>
@@ -437,11 +437,9 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
             </template>
           </VEntity>
         </VEntityContainer>
-      </div>
+      </VCard>
     </div>
 
-    <div v-else class=":uno: h-64 flex items-center justify-center text-sm text-foreground-muted">
-      请选择要导入的 Markdown 文件或文件夹
-    </div>
+    <VEmpty v-else size="sm" title="尚未选择文件" message="选择 Markdown 文件或文件夹后开始导入" />
   </div>
 </template>

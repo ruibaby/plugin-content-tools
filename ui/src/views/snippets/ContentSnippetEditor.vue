@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { contentSnippetApiClient, type ContentSnippet } from '@/api';
 import { consoleApiClient } from '@halo-dev/api-client';
-import { IconSave, Toast, VButton, VCard, VLoading, VPageHeader } from '@halo-dev/components';
+import {
+  IconSave,
+  Toast,
+  VButton,
+  VCard,
+  VLoading,
+  VPageHeader,
+  VPageShell,
+} from '@halo-dev/components';
 import { ExtensionsKit, RichTextEditor, VueEditor } from '@halo-dev/richtext-editor';
 import { utils } from '@halo-dev/ui-shared';
 import { isAxiosError, type AxiosRequestConfig } from 'axios';
@@ -201,23 +209,25 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <VPageHeader :title="isEdit ? '编辑内容片段' : '新建内容片段'">
-    <template #icon>
-      <MingcuteCopy2Line />
-    </template>
-    <template #actions>
-      <VButton @click="handleBack">返回</VButton>
-      <VButton color="neutral" :loading="saving" :disabled="loading" @click="handleSave">
+  <VPageShell>
+    <template #header>
+      <VPageHeader :title="isEdit ? '编辑内容片段' : '新建内容片段'">
         <template #icon>
-          <IconSave />
+          <MingcuteCopy2Line />
         </template>
-        保存
-      </VButton>
+        <template #actions>
+          <VButton @click="handleBack">返回</VButton>
+          <VButton color="primary" :loading="saving" :disabled="loading" @click="handleSave">
+            <template #icon>
+              <IconSave />
+            </template>
+            保存
+          </VButton>
+        </template>
+      </VPageHeader>
     </template>
-  </VPageHeader>
 
-  <div class=":uno: m-0 md:m-4">
-    <VCard :body-class="['!p-0']">
+    <VCard flush>
       <section class=":uno: px-4 py-5 sm:px-6" aria-labelledby="snippet-basic-info">
         <h2 id="snippet-basic-info" class=":uno: text-sm font-medium text-foreground">基本信息</h2>
         <div class=":uno: mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -255,5 +265,5 @@ onBeforeUnmount(() => {
         </div>
       </section>
     </VCard>
-  </div>
+  </VPageShell>
 </template>

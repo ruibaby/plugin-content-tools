@@ -105,7 +105,7 @@ const exportTypeHelp = computed(() => {
     <template #footer>
       <VSpace>
         <!-- @vue-ignore -->
-        <VButton color="neutral" :loading="exporting" @click="$formkit.submit('post-export-form')">
+        <VButton color="primary" :loading="exporting" @click="$formkit.submit('post-export-form')">
           导出
         </VButton>
         <VButton @click="modal?.close()">取消</VButton>

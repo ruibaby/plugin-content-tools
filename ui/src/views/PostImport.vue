@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { VCard, VLoading, VPageHeader, VTabbar } from '@halo-dev/components';
+import { VCard, VLoading, VPageHeader, VPageShell, VTabbar } from '@halo-dev/components';
 import { useLocalStorage } from '@vueuse/core';
 import { defineAsyncComponent } from 'vue';
 import MingcuteFileImportLine from '~icons/mingcute/file-import-line';
@@ -34,13 +34,16 @@ const tabs = [
 const activeTab = useLocalStorage('plugin:content-tools:import-active-tab', 'markdown');
 </script>
 <template>
-  <VPageHeader title="文章导入">
-    <template #icon>
-      <MingcuteFileImportLine />
+  <VPageShell>
+    <template #header>
+      <VPageHeader title="文章导入">
+        <template #icon>
+          <MingcuteFileImportLine />
+        </template>
+      </VPageHeader>
     </template>
-  </VPageHeader>
-  <div class=":uno: m-2 md:m-4">
-    <VCard>
+
+    <VCard flush class=":uno: max-w-5xl">
       <template #header>
         <VTabbar
           v-model:active-id="activeTab"
@@ -56,5 +59,5 @@ const activeTab = useLocalStorage('plugin:content-tools:import-active-tab', 'mar
         </template>
       </div>
     </VCard>
-  </div>
+  </VPageShell>
 </template>
