@@ -6,6 +6,7 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 export default viteConfig({
   format: 'esm',
+  targetHaloVersion: '2.28.0-beta.2',
   vite: {
     resolve: {
       alias: {
