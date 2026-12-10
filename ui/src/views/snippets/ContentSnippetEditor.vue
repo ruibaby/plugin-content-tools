@@ -220,14 +220,17 @@ onBeforeUnmount(() => {
   <div class=":uno: m-0 md:m-4">
     <VCard :body-class="['!p-0']">
       <section class=":uno: px-4 py-5 sm:px-6" aria-labelledby="snippet-basic-info">
-        <h2 id="snippet-basic-info" class=":uno: text-sm font-medium text-gray-900">基本信息</h2>
+        <h2 id="snippet-basic-info" class=":uno: text-sm font-medium text-foreground">基本信息</h2>
         <div class=":uno: mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
-            <label for="snippet-name" class=":uno: mb-2 block text-sm font-medium text-gray-700">
+            <label
+              for="snippet-name"
+              class=":uno: mb-2 block text-sm font-medium text-foreground-secondary"
+            >
               片段名称
             </label>
             <div
-              class=":uno: flex h-9 items-center rounded-base border border-gray-300 bg-white px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
+              class=":uno: flex h-9 items-center rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
             >
               <input
                 id="snippet-name"
@@ -236,20 +239,20 @@ onBeforeUnmount(() => {
                 type="text"
                 maxlength="100"
                 placeholder="输入一个容易识别的名称"
-                class=":uno: h-full w-full border-none bg-transparent p-0 text-sm text-gray-900 outline-none placeholder:text-gray-400"
+                class=":uno: h-full w-full border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
               />
             </div>
           </div>
           <div>
             <label
               for="snippet-description"
-              class=":uno: mb-2 block text-sm font-medium text-gray-700"
+              class=":uno: mb-2 block text-sm font-medium text-foreground-secondary"
             >
               片段描述
-              <span class=":uno: ml-1 font-normal text-gray-500">（可选）</span>
+              <span class=":uno: ml-1 font-normal text-foreground-muted">（可选）</span>
             </label>
             <div
-              class=":uno: flex h-9 items-center rounded-base border border-gray-300 bg-white px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
+              class=":uno: flex h-9 items-center rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
             >
               <input
                 id="snippet-description"
@@ -257,7 +260,7 @@ onBeforeUnmount(() => {
                 type="text"
                 maxlength="500"
                 placeholder="说明片段的用途，方便搜索和识别"
-                class=":uno: h-full w-full border-none bg-transparent p-0 text-sm text-gray-900 outline-none placeholder:text-gray-400"
+                class=":uno: h-full w-full border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
               />
             </div>
           </div>
@@ -266,10 +269,10 @@ onBeforeUnmount(() => {
 
       <section aria-labelledby="snippet-content">
         <div
-          class=":uno: flex flex-col gap-1 border-y border-gray-100 bg-gray-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+          class=":uno: flex flex-col gap-1 border-y border-border bg-surface-subtle px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
         >
-          <h2 id="snippet-content" class=":uno: text-sm font-medium text-gray-900">片段内容</h2>
-          <p class=":uno: text-xs text-gray-500">保存后可在工具栏或斜杠命令中插入</p>
+          <h2 id="snippet-content" class=":uno: text-sm font-medium text-foreground">片段内容</h2>
+          <p class=":uno: text-xs text-foreground-muted">保存后可在工具栏或斜杠命令中插入</p>
         </div>
         <div class=":uno: h-[calc(100dvh-22rem)] min-h-[400px]">
           <VLoading v-if="loading" />
