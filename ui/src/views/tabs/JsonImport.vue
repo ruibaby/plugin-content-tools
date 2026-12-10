@@ -411,7 +411,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
             <li>
               图片会上传到管理端附件配置中的存储策略，请提前在
               <a
-                class=":uno: text-gray-900 hover:text-gray-600"
+                class=":uno: text-foreground hover:text-foreground-muted"
                 href="/console/settings?tab=attachment"
                 >附件配置</a
               >
@@ -458,28 +458,28 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
 
     <div v-if="tasks.length > 0" class=":uno: mt-5 space-y-4">
       <div class=":uno: flex items-center justify-between">
-        <div class=":uno: h-7 flex items-center gap-3 text-sm text-gray-600">
+        <div class=":uno: h-7 flex items-center gap-3 text-sm text-foreground-muted">
           <span>
-            总计: <b class=":uno: text-gray-900">{{ tasks.length }}</b>
+            总计: <b class=":uno: text-foreground">{{ tasks.length }}</b>
           </span>
           <span>
             待处理:
-            <b class=":uno: text-gray-900">{{ stats.pending }}</b>
+            <b class=":uno: text-foreground">{{ stats.pending }}</b>
           </span>
           <span>
             处理中:
-            <b class=":uno: text-gray-900">{{ stats.running }}</b>
+            <b class=":uno: text-foreground">{{ stats.running }}</b>
           </span>
           <span>
-            成功: <b class=":uno: text-gray-900">{{ stats.completed }}</b>
+            成功: <b class=":uno: text-foreground">{{ stats.completed }}</b>
           </span>
           <span>
             失败:
-            <b :class="{ ':uno: !text-red-500': stats.failed > 0 }" class=":uno: text-gray-900">
+            <b :class="{ ':uno: !text-danger': stats.failed > 0 }" class=":uno: text-foreground">
               {{ stats.failed }}
             </b>
           </span>
-          <span v-if="imageFiles.length > 0" class=":uno: text-blue-600">
+          <span v-if="imageFiles.length > 0" class=":uno: text-info">
             图片: <b>{{ imageFiles.length }}</b>
           </span>
         </div>
@@ -505,8 +505,8 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
               <VEntityField>
                 <template #description>
                   <div class=":uno: flex items-center gap-2">
-                    <MingcuteDocumentLine class=":uno: text-blue-500" />
-                    <span class=":uno: text-sm text-gray-900">
+                    <MingcuteDocumentLine class=":uno: text-info" />
+                    <span class=":uno: text-sm text-foreground">
                       {{ task.meta?.name }}
                     </span>
                   </div>
@@ -522,7 +522,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
                   />
                   <MingcuteCheckCircleFill
                     v-else-if="task.status === 'fulfilled'"
-                    class=":uno: text-green-500"
+                    class=":uno: text-success"
                   />
                   <div
                     v-else-if="task.status === 'rejected'"
@@ -530,11 +530,11 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
                   >
                     <MingcuteCloseCircleLine
                       v-tooltip="task.error?.toString()"
-                      class=":uno: text-red-500"
+                      class=":uno: text-danger"
                     />
                     <VButton size="sm" :disabled="isBusy" @click="retry(task.id)"> 重试 </VButton>
                   </div>
-                  <MingcuteTimeLine v-else class=":uno: text-gray-500" />
+                  <MingcuteTimeLine v-else class=":uno: text-foreground-muted" />
                 </template>
               </VEntityField>
             </template>
@@ -543,7 +543,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
       </div>
     </div>
 
-    <div v-else class=":uno: h-64 flex items-center justify-center text-sm text-gray-600">
+    <div v-else class=":uno: h-64 flex items-center justify-center text-sm text-foreground-muted">
       请选择要导入的 JSON 或 ZIP 文件
     </div>
   </div>

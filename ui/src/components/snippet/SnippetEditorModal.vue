@@ -214,10 +214,14 @@ onBeforeUnmount(() => {
         </FormKit>
       </div>
 
-      <section class=":uno: flex min-h-0 flex-1 flex-col border-t border-gray-100">
-        <div class=":uno: flex shrink-0 items-center justify-between gap-3 bg-gray-50 px-4 py-2.5">
-          <h3 class=":uno: text-sm font-medium text-gray-900">片段内容</h3>
-          <p class=":uno: hidden text-xs text-gray-500 sm:block">保存后可在当前列表中直接插入</p>
+      <section class=":uno: flex min-h-0 flex-1 flex-col border-t border-border">
+        <div
+          class=":uno: flex shrink-0 items-center justify-between gap-3 bg-surface-subtle px-4 py-2.5"
+        >
+          <h3 class=":uno: text-sm font-medium text-foreground">片段内容</h3>
+          <p class=":uno: hidden text-xs text-foreground-muted sm:block">
+            保存后可在当前列表中直接插入
+          </p>
         </div>
         <div class=":uno: min-h-0 flex-1">
           <RichTextEditor v-if="editor" :editor="editor" locale="zh-CN" />
