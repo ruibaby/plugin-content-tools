@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
     <template #footer>
       <VSpace>
         <VButton
-          type="secondary"
+          color="neutral"
           :loading="saving"
           :disabled="saving || !editor"
           @click="form?.submit()"

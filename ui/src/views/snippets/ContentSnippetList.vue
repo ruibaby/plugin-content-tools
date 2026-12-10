@@ -5,7 +5,6 @@ import { getSnippetTextPreview } from '@/utils/snippet';
 import {
   Dialog,
   IconAddCircle,
-  IconRefreshLine,
   IconSearch,
   Toast,
   VButton,
@@ -15,6 +14,7 @@ import {
   VEntity,
   VEntityContainer,
   VEntityField,
+  VListToolbar,
   VLoading,
   VPageHeader,
 } from '@halo-dev/components';
@@ -103,7 +103,7 @@ onMounted(fetchSnippets);
       <MingcuteCopy2Line />
     </template>
     <template #actions>
-      <VButton type="secondary" @click="handleCreate">
+      <VButton color="neutral" @click="handleCreate">
         <template #icon>
           <IconAddCircle />
         </template>
@@ -113,21 +113,13 @@ onMounted(fetchSnippets);
   </VPageHeader>
 
   <div class=":uno: m-0 md:m-4">
-    <VCard :body-class="['!p-0']">
-      <template #header>
-        <div class=":uno: w-full bg-surface-subtle px-4 py-4">
-          <div class=":uno: flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h2 class=":uno: text-base font-medium text-foreground">全部片段</h2>
-              <p class=":uno: mt-1 text-xs text-foreground-muted">
-                {{
-                  keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段`
-                }}
-              </p>
-            </div>
-            <div class=":uno: flex items-center gap-2">
+    <VCard flush>
+      <template #toolbar>
+        <VListToolbar :refreshing="loading" @refresh="fetchSnippets">
+          <template #search>
+            <div class=":uno: flex min-w-0 flex-1 items-center gap-3">
               <div
-                class=":uno: flex h-9 min-w-0 flex-1 items-center gap-2 rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm lg:w-72 lg:flex-none"
+                class=":uno: flex h-9 w-full max-w-xs min-w-0 items-center gap-2 rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
               >
                 <IconSearch class=":uno: size-4 shrink-0 text-foreground-subtle" />
                 <input
@@ -138,15 +130,14 @@ onMounted(fetchSnippets);
                   class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
                 />
               </div>
-              <VButton :loading="loading" class=":uno: shrink-0" @click="fetchSnippets">
-                <template #icon>
-                  <IconRefreshLine />
-                </template>
-                刷新
-              </VButton>
+              <span class=":uno: hidden shrink-0 text-xs text-foreground-muted sm:inline">
+                {{
+                  keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段`
+                }}
+              </span>
             </div>
-          </div>
-        </div>
+          </template>
+        </VListToolbar>
       </template>
 
       <VLoading v-if="loading" />
@@ -162,7 +153,7 @@ onMounted(fetchSnippets);
       >
         <template #actions>
           <VButton v-if="keyword" @click="keyword = ''">清除搜索</VButton>
-          <VButton v-else type="secondary" @click="handleCreate">新建片段</VButton>
+          <VButton v-else color="neutral" @click="handleCreate">新建片段</VButton>
         </template>
       </VEmpty>
 

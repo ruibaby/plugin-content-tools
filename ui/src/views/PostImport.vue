@@ -45,8 +45,9 @@ const activeTab = useLocalStorage('plugin:content-tools:import-active-tab', 'mar
         <VTabbar
           v-model:active-id="activeTab"
           :items="tabs.map((item) => ({ id: item.id, label: item.label }))"
-          class=":uno: w-full !rounded-none"
-          type="outline"
+          class=":uno: w-full"
+          variant="outline"
+          flush
         ></VTabbar>
       </template>
       <div class=":uno: bg-surface">

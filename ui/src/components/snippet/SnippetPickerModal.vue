@@ -228,7 +228,7 @@ onMounted(() => {
             class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
           />
         </div>
-        <VButton type="secondary" class=":uno: h-10 shrink-0" @click="handleCreate">
+        <VButton color="neutral" class=":uno: h-10 shrink-0" @click="handleCreate">
           <template #icon>
             <IconAddCircle />
           </template>
@@ -256,7 +256,7 @@ onMounted(() => {
       >
         <template #actions>
           <VButton v-if="keyword" @click="keyword = ''">清除搜索</VButton>
-          <VButton v-else type="secondary" @click="handleCreate">新建片段</VButton>
+          <VButton v-else color="neutral" @click="handleCreate">新建片段</VButton>
         </template>
       </VEmpty>
 
@@ -297,24 +297,29 @@ onMounted(() => {
             />
           </button>
           <div class=":uno: flex shrink-0 items-center gap-1 border-l border-border px-2">
-            <button
-              type="button"
-              class=":uno: flex size-8 items-center justify-center rounded-base text-foreground-subtle transition-colors hover:bg-surface-hover hover:text-foreground-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft"
-              :aria-label="`编辑「${snippet.spec.displayName}」`"
-              :title="`编辑「${snippet.spec.displayName}」`"
+            <VButton
+              variant="ghost"
+              shape="circle"
+              size="sm"
+              :label="`编辑「${snippet.spec.displayName}」`"
               @click="handleEdit(snippet)"
             >
-              <MingcuteEdit2Line class=":uno: size-4" />
-            </button>
-            <button
-              type="button"
-              class=":uno: flex size-8 items-center justify-center rounded-base text-foreground-subtle transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-soft"
-              :aria-label="`删除「${snippet.spec.displayName}」`"
-              :title="`删除「${snippet.spec.displayName}」`"
+              <template #icon>
+                <MingcuteEdit2Line class=":uno: size-4" />
+              </template>
+            </VButton>
+            <VButton
+              color="danger"
+              variant="ghost"
+              shape="circle"
+              size="sm"
+              :label="`删除「${snippet.spec.displayName}」`"
               @click="handleDelete(snippet)"
             >
-              <MingcuteDelete2Line class=":uno: size-4" />
-            </button>
+              <template #icon>
+                <MingcuteDelete2Line class=":uno: size-4" />
+              </template>
+            </VButton>
           </div>
         </div>
       </div>

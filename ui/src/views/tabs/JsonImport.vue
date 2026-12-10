@@ -488,7 +488,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
             重试所有
           </VButton>
           <VButton
-            type="secondary"
+            color="neutral"
             :loading="isBusy"
             :disabled="stats.pending === 0"
             @click="resume"
