@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ContentSnippet } from '@/api';
 import { contentSnippetApiClient } from '@/api';
+import SearchInput from '@/components/SearchInput.vue';
 import { getSnippetTextPreview, insertContentSnippet } from '@/utils/snippet';
 import { refreshSnippetCommandSnippets, setSnippetCommandSnippets } from '@/utils/snippetCommand';
 import { createSnippetSearchEntries, findSnippetSearchEntries } from '@/utils/snippetSearch';
@@ -8,7 +9,6 @@ import {
   Dialog,
   IconAddCircle,
   IconArrowRight,
-  IconSearch,
   Toast,
   VButton,
   VEmpty,
@@ -48,7 +48,6 @@ const loading = ref(true);
 const snippets = ref<ContentSnippet[]>([]);
 const snippetsLoaded = ref(false);
 const keyword = ref(props.initialKeyword);
-const searchInputRef = ref<HTMLInputElement>();
 const snippetEditorVisible = shallowRef(false);
 const activeSnippet = shallowRef<ContentSnippet>();
 const searchEntries = computed(() => createSnippetSearchEntries(snippets.value));
@@ -121,7 +120,7 @@ function handleEdit(snippet: ContentSnippet) {
 function closeSnippetEditor() {
   snippetEditorVisible.value = false;
   activeSnippet.value = undefined;
-  nextTick(() => searchInputRef.value?.focus());
+  nextTick(() => document.getElementById('content-snippet-picker-search')?.focus());
 }
 
 function handleSaved(saved: ContentSnippet) {
@@ -199,7 +198,7 @@ function handleSelect(snippet: ContentSnippet) {
 onMounted(() => {
   visible.value = true;
   fetchSnippets();
-  nextTick(() => searchInputRef.value?.focus());
+  nextTick(() => document.getElementById('content-snippet-picker-search')?.focus());
 });
 </script>
 
@@ -215,34 +214,19 @@ onMounted(() => {
   >
     <div class=":uno: space-y-3">
       <div class=":uno: flex gap-2">
-        <div
-          class=":uno: flex h-10 min-w-0 flex-1 items-center gap-2 rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
-        >
-          <IconSearch class=":uno: size-4 shrink-0 text-foreground-subtle" />
-          <input
-            ref="searchInputRef"
-            v-model="keyword"
-            type="text"
-            aria-label="搜索内容片段"
-            placeholder="搜索名称或描述"
-            class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
-          />
-        </div>
-        <VButton type="secondary" class=":uno: h-10 shrink-0" @click="handleCreate">
+        <SearchInput
+          id="content-snippet-picker-search"
+          v-model="keyword"
+          placeholder="搜索名称或描述"
+          outer-class="w-full"
+          class=":uno: min-w-0 flex-1"
+        />
+        <VButton color="primary" class=":uno: shrink-0" @click="handleCreate">
           <template #icon>
             <IconAddCircle />
           </template>
           新建片段
         </VButton>
-      </div>
-
-      <div v-if="!loading && snippets.length" class=":uno: flex items-center justify-between px-1">
-        <span class=":uno: text-xs text-foreground-muted">
-          {{ keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段` }}
-        </span>
-        <span class=":uno: hidden text-xs text-foreground-muted sm:inline"
-          >选择后插入到当前位置</span
-        >
       </div>
 
       <div v-if="loading" class=":uno: min-h-[180px]">
@@ -256,7 +240,7 @@ onMounted(() => {
       >
         <template #actions>
           <VButton v-if="keyword" @click="keyword = ''">清除搜索</VButton>
-          <VButton v-else type="secondary" @click="handleCreate">新建片段</VButton>
+          <VButton v-else color="primary" @click="handleCreate">新建片段</VButton>
         </template>
       </VEmpty>
 
@@ -297,24 +281,29 @@ onMounted(() => {
             />
           </button>
           <div class=":uno: flex shrink-0 items-center gap-1 border-l border-border px-2">
-            <button
-              type="button"
-              class=":uno: flex size-8 items-center justify-center rounded-base text-foreground-subtle transition-colors hover:bg-surface-hover hover:text-foreground-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft"
-              :aria-label="`编辑「${snippet.spec.displayName}」`"
-              :title="`编辑「${snippet.spec.displayName}」`"
+            <VButton
+              variant="ghost"
+              shape="circle"
+              size="sm"
+              :label="`编辑「${snippet.spec.displayName}」`"
               @click="handleEdit(snippet)"
             >
-              <MingcuteEdit2Line class=":uno: size-4" />
-            </button>
-            <button
-              type="button"
-              class=":uno: flex size-8 items-center justify-center rounded-base text-foreground-subtle transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-soft"
-              :aria-label="`删除「${snippet.spec.displayName}」`"
-              :title="`删除「${snippet.spec.displayName}」`"
+              <template #icon>
+                <MingcuteEdit2Line class=":uno: size-4" />
+              </template>
+            </VButton>
+            <VButton
+              color="danger"
+              variant="ghost"
+              shape="circle"
+              size="sm"
+              :label="`删除「${snippet.spec.displayName}」`"
               @click="handleDelete(snippet)"
             >
-              <MingcuteDelete2Line class=":uno: size-4" />
-            </button>
+              <template #icon>
+                <MingcuteDelete2Line class=":uno: size-4" />
+              </template>
+            </VButton>
           </div>
         </div>
       </div>
@@ -324,7 +313,10 @@ onMounted(() => {
       <div
         class=":uno: flex w-full items-center justify-between gap-3 text-xs text-foreground-muted"
       >
-        <span>插入的是片段当前内容，后续修改不会同步到已插入的文章</span>
+        <span v-if="!loading && snippets.length">
+          {{ keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段` }}
+        </span>
+        <span v-else />
         <span class=":uno: hidden shrink-0 items-center gap-1.5 sm:flex">
           <kbd
             class=":uno: rounded-base border border-border-strong bg-surface-subtle px-1.5 py-0.5 text-xs"
