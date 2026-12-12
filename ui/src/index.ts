@@ -1,4 +1,5 @@
-// Keep the layer order declaration ahead of every UnoCSS chunk.
+// Host 2.28 declares the same order; import this first so early-injected
+// plugin CSS registers its layers in the same position.
 // organize-imports-ignore
 import './styles/layers.css';
 import { consoleApiClient, type ListedPost } from '@halo-dev/api-client';

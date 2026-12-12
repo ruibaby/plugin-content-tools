@@ -2,6 +2,7 @@ import presetHaloDesignTokens from '@halo-dev/design-tokens/unocss';
 import { defineConfig, presetWind4, transformerCompileClass } from 'unocss';
 
 const wind4 = presetWind4({
+  variablePrefix: 'content-tools-',
   dark: {
     dark: '[data-theme="dark"]',
   },
@@ -25,7 +26,9 @@ export default defineConfig({
   presets: [wind4, presetHaloDesignTokens({ preset: 'wind4' })],
   outputToCssLayers: {
     cssLayerName: (layer) =>
-      layer === 'default' ? 'content-tools.utilities' : `content-tools.${layer}`,
+      layer === 'default'
+        ? 'halo-plugins.content-tools.utilities'
+        : `halo-plugins.content-tools.${layer}`,
   },
   transformers: [transformerCompileClass()],
 });
