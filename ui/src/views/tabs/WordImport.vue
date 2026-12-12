@@ -240,7 +240,7 @@ const showAlert = useSessionStorage('plugin:content-tools:word-import-alert', tr
         </template>
       </VAlert>
     </div>
-    <VSpace>
+    <VSpace wrap>
       <VButton :disabled="isBusy" @click="fileInput?.click()">选择 Word 文档</VButton>
       <VButton :disabled="isBusy" @click="folderInput?.click()">选择 Word 文档文件夹</VButton>
       <VButton v-if="tasks.length > 0" :disabled="isBusy" @click="clear"> 清空文件 </VButton>

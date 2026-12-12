@@ -423,7 +423,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
         </template>
       </VAlert>
     </div>
-    <VSpace>
+    <VSpace wrap>
       <VButton :disabled="isBusy" @click="fileInput?.click()">选择 JSON 或 ZIP 文件</VButton>
       <VButton :disabled="isBusy" @click="imageInput?.click()">选择图片文件夹</VButton>
       <VButton v-if="tasks.length > 0" :disabled="isBusy" @click="clear"> 清空文件 </VButton>

@@ -301,7 +301,7 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
         </template>
       </VAlert>
     </div>
-    <VSpace>
+    <VSpace wrap>
       <VButton :disabled="isBusy" @click="fileInput?.click()">选择 Markdown 文件</VButton>
       <VButton :disabled="isBusy" @click="folderInput?.click()">选择 Markdown 文件夹</VButton>
       <VButton :disabled="isBusy" @click="imageInput?.click()"> 选择图片文件夹 </VButton>
