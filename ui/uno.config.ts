@@ -23,6 +23,13 @@ for (const preflight of wind4.preflights ?? []) {
 }
 
 export default defineConfig({
+  theme: {
+    animation: {
+      keyframes: {
+        'content-tools-spin': '{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
+      },
+    },
+  },
   presets: [wind4, presetHaloDesignTokens({ preset: 'wind4' })],
   outputToCssLayers: {
     cssLayerName: (layer) =>

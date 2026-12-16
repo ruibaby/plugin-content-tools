@@ -415,7 +415,7 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
                 <template #description>
                   <MingcuteLoading3Fill
                     v-if="task.status === 'running'"
-                    class=":uno: animate-spin"
+                    class=":uno: animate-content-tools-spin"
                   />
                   <MingcuteCheckCircleFill
                     v-else-if="task.status === 'fulfilled'"
