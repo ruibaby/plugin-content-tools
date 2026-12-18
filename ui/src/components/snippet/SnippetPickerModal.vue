@@ -248,7 +248,7 @@ onMounted(() => {
         <div
           v-for="snippet in filteredSnippets"
           :key="snippet.metadata.name"
-          class=":uno: group flex items-stretch rounded-base border border-border bg-surface transition-colors hover:border-border-strong hover:bg-surface-hover-subtle focus-within:border-border-strong focus-within:bg-surface-hover-subtle"
+          class=":uno: group flex items-stretch rounded-base border border-border bg-surface transition-colors hover:border-border-strong hover:bg-surface-hover focus-within:border-border-strong focus-within:bg-surface-hover"
         >
           <button
             type="button"

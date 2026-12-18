@@ -224,7 +224,7 @@ onMounted(fetchSnippets);
             v-for="snippet in matchingSnippets"
             :key="snippet.metadata.name"
             type="button"
-            class=":uno: flex w-full items-center gap-3 border-b border-border px-3 py-2.5 text-left last:border-b-0 hover:bg-surface-hover-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-soft"
+            class=":uno: flex w-full items-center gap-3 border-b border-border px-3 py-2.5 text-left last:border-b-0 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-soft"
             :aria-label="`用当前选区替换「${snippet.spec.displayName}」`"
             @click="requestReplace(snippet)"
           >
