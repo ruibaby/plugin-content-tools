@@ -278,7 +278,7 @@ const showAlert = useSessionStorage('plugin:content-tools:markdown-import-alert'
     <div v-if="showAlert" class=":uno: mb-4">
       <VAlert title="提示" @close="showAlert = false">
         <template #description>
-          <ul class=":uno: ml-2 list-disc list-inside space-y-1">
+          <ul class=":uno: m-0 list-disc list-outside space-y-1 pl-4">
             <li>
               导入 Markdown 文件支持同时导入关联图片，你可以选择同时包含了 Markdown
               文件和图片的文件夹。

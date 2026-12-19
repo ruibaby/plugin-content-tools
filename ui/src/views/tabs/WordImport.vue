@@ -224,7 +224,7 @@ const showAlert = useSessionStorage('plugin:content-tools:word-import-alert', tr
     <div v-if="showAlert" class=":uno: mb-4">
       <VAlert title="提示" @close="showAlert = false">
         <template #description>
-          <ul class=":uno: ml-2 list-disc list-inside space-y-1">
+          <ul class=":uno: m-0 list-disc list-outside space-y-1 pl-4">
             <li>由于 Word 文件的复杂性，可能无法完美解析内容格式，建议导入之后自行调整。</li>
             <li>支持同时导入 Word 文件中的图片资源，其他资源暂不支持。</li>
             <li>

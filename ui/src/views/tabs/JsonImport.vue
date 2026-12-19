@@ -407,7 +407,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
     <div v-if="showAlert" class=":uno: mb-4">
       <VAlert title="提示" @close="showAlert = false">
         <template #description>
-          <ul class=":uno: ml-2 list-disc list-inside space-y-1">
+          <ul class=":uno: m-0 list-disc list-outside space-y-1 pl-4">
             <li>仅支持通过此插件导出的 JSON 格式文章，也支持导入包含 JSON 和图片的 ZIP 文件。</li>
             <li>如果 ZIP 已经提前解压，可以额外选择图片文件夹作为图片来源。</li>
             <li>
