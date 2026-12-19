@@ -22,6 +22,7 @@
   "dependencies": {
     "@halo-dev/api-client": "^2.26.0",
     "@halo-dev/components": "https://pkg.pr.new/halo-dev/halo/@halo-dev/components@f8471ae",
+    "@halo-dev/design-tokens": "https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@f8471ae",
     "@halo-dev/richtext-editor": "2.26.0",
     "@halo-dev/ui-shared": "^2.26.0",
     "@joplin/turndown-plugin-gfm": "^1.0.64",

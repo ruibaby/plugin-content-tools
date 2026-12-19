@@ -49,7 +49,7 @@ const activeTab = useLocalStorage('plugin:content-tools:import-active-tab', 'mar
           type="outline"
         ></VTabbar>
       </template>
-      <div class=":uno: bg-white">
+      <div class=":uno: bg-surface">
         <template v-for="tab in tabs" :key="tab.id">
           <component :is="tab.component" v-if="activeTab === tab.id" />
         </template>

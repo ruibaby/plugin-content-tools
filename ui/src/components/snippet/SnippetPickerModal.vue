@@ -216,16 +216,16 @@ onMounted(() => {
     <div class=":uno: space-y-3">
       <div class=":uno: flex gap-2">
         <div
-          class=":uno: flex h-10 min-w-0 flex-1 items-center gap-2 rounded-base border border-gray-300 bg-white px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
+          class=":uno: flex h-10 min-w-0 flex-1 items-center gap-2 rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
         >
-          <IconSearch class=":uno: size-4 shrink-0 text-gray-400" />
+          <IconSearch class=":uno: size-4 shrink-0 text-foreground-subtle" />
           <input
             ref="searchInputRef"
             v-model="keyword"
             type="text"
             aria-label="搜索内容片段"
             placeholder="搜索名称或描述"
-            class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-gray-900 outline-none placeholder:text-gray-400"
+            class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
           />
         </div>
         <VButton type="secondary" class=":uno: h-10 shrink-0" @click="handleCreate">
@@ -237,10 +237,12 @@ onMounted(() => {
       </div>
 
       <div v-if="!loading && snippets.length" class=":uno: flex items-center justify-between px-1">
-        <span class=":uno: text-xs text-gray-500">
+        <span class=":uno: text-xs text-foreground-muted">
           {{ keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段` }}
         </span>
-        <span class=":uno: hidden text-xs text-gray-500 sm:inline">选择后插入到当前位置</span>
+        <span class=":uno: hidden text-xs text-foreground-muted sm:inline"
+          >选择后插入到当前位置</span
+        >
       </div>
 
       <div v-if="loading" class=":uno: min-h-[180px]">
@@ -262,7 +264,7 @@ onMounted(() => {
         <div
           v-for="snippet in filteredSnippets"
           :key="snippet.metadata.name"
-          class=":uno: group flex items-stretch rounded-base border border-gray-200 bg-white transition-colors hover:border-gray-300 hover:bg-gray-50 focus-within:border-gray-300 focus-within:bg-gray-50"
+          class=":uno: group flex items-stretch rounded-base border border-border bg-surface transition-colors hover:border-border-strong hover:bg-surface-hover-subtle focus-within:border-border-strong focus-within:bg-surface-hover-subtle"
         >
           <button
             type="button"
@@ -270,34 +272,34 @@ onMounted(() => {
             @click="handleSelect(snippet)"
           >
             <span
-              class=":uno: flex size-9 shrink-0 items-center justify-center rounded-base bg-gray-100 text-gray-500 transition-colors group-focus-within:bg-primary/10 group-focus-within:text-primary group-hover:bg-primary/10 group-hover:text-primary"
+              class=":uno: flex size-9 shrink-0 items-center justify-center rounded-base bg-surface-muted text-foreground-muted transition-colors group-focus-within:bg-primary-soft group-focus-within:text-primary group-hover:bg-primary-soft group-hover:text-primary"
             >
               <MingcuteCopy2Line class=":uno: size-4" />
             </span>
             <span class=":uno: min-w-0 flex-1">
-              <span class=":uno: block truncate text-sm font-medium text-gray-900">
+              <span class=":uno: block truncate text-sm font-medium text-foreground">
                 {{ snippet.spec.displayName }}
               </span>
               <span
                 v-if="snippet.spec.description"
-                class=":uno: mt-0.5 block truncate text-xs leading-5 text-gray-500"
+                class=":uno: mt-0.5 block truncate text-xs leading-5 text-foreground-muted"
                 :title="snippet.spec.description"
               >
                 {{ snippet.spec.description }}
               </span>
-              <span class=":uno: line-clamp-2 block text-xs leading-5 text-gray-500">
-                <span class=":uno: font-medium text-gray-500">摘要：</span>
+              <span class=":uno: line-clamp-2 block text-xs leading-5 text-foreground-muted">
+                <span class=":uno: font-medium text-foreground-muted">摘要：</span>
                 {{ getSnippetTextPreview(snippet.spec.content, 100) || '暂无内容摘要' }}
               </span>
             </span>
             <IconArrowRight
-              class=":uno: hidden size-4 shrink-0 text-gray-400 transition-all group-focus-within:text-primary group-hover:translate-x-0.5 group-hover:text-primary sm:block"
+              class=":uno: hidden size-4 shrink-0 text-foreground-subtle transition-all group-focus-within:text-primary group-hover:translate-x-0.5 group-hover:text-primary sm:block"
             />
           </button>
-          <div class=":uno: flex shrink-0 items-center gap-1 border-l border-gray-100 px-2">
+          <div class=":uno: flex shrink-0 items-center gap-1 border-l border-border px-2">
             <button
               type="button"
-              class=":uno: flex size-8 items-center justify-center rounded-base text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+              class=":uno: flex size-8 items-center justify-center rounded-base text-foreground-subtle transition-colors hover:bg-surface-hover hover:text-foreground-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft"
               :aria-label="`编辑「${snippet.spec.displayName}」`"
               :title="`编辑「${snippet.spec.displayName}」`"
               @click="handleEdit(snippet)"
@@ -306,7 +308,7 @@ onMounted(() => {
             </button>
             <button
               type="button"
-              class=":uno: flex size-8 items-center justify-center rounded-base text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-200"
+              class=":uno: flex size-8 items-center justify-center rounded-base text-foreground-subtle transition-colors hover:bg-danger-soft hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-soft"
               :aria-label="`删除「${snippet.spec.displayName}」`"
               :title="`删除「${snippet.spec.displayName}」`"
               @click="handleDelete(snippet)"
@@ -319,10 +321,14 @@ onMounted(() => {
     </div>
 
     <template #footer>
-      <div class=":uno: flex w-full items-center justify-between gap-3 text-xs text-gray-500">
+      <div
+        class=":uno: flex w-full items-center justify-between gap-3 text-xs text-foreground-muted"
+      >
         <span>插入的是片段当前内容，后续修改不会同步到已插入的文章</span>
         <span class=":uno: hidden shrink-0 items-center gap-1.5 sm:flex">
-          <kbd class=":uno: rounded-base border border-gray-300 bg-gray-50 px-1.5 py-0.5 text-xs">
+          <kbd
+            class=":uno: rounded-base border border-border-strong bg-surface-subtle px-1.5 py-0.5 text-xs"
+          >
             Esc
           </kbd>
           关闭

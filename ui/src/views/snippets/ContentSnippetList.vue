@@ -115,11 +115,11 @@ onMounted(fetchSnippets);
   <div class=":uno: m-0 md:m-4">
     <VCard :body-class="['!p-0']">
       <template #header>
-        <div class=":uno: w-full bg-gray-50 px-4 py-4">
+        <div class=":uno: w-full bg-surface-subtle px-4 py-4">
           <div class=":uno: flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 class=":uno: text-base font-medium text-gray-900">全部片段</h2>
-              <p class=":uno: mt-1 text-xs text-gray-500">
+              <h2 class=":uno: text-base font-medium text-foreground">全部片段</h2>
+              <p class=":uno: mt-1 text-xs text-foreground-muted">
                 {{
                   keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段`
                 }}
@@ -127,15 +127,15 @@ onMounted(fetchSnippets);
             </div>
             <div class=":uno: flex items-center gap-2">
               <div
-                class=":uno: flex h-9 min-w-0 flex-1 items-center gap-2 rounded-base border border-gray-300 bg-white px-3 transition-all focus-within:border-primary focus-within:shadow-sm lg:w-72 lg:flex-none"
+                class=":uno: flex h-9 min-w-0 flex-1 items-center gap-2 rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm lg:w-72 lg:flex-none"
               >
-                <IconSearch class=":uno: size-4 shrink-0 text-gray-400" />
+                <IconSearch class=":uno: size-4 shrink-0 text-foreground-subtle" />
                 <input
                   v-model="keyword"
                   type="text"
                   aria-label="搜索内容片段"
                   placeholder="搜索名称或描述"
-                  class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-gray-900 outline-none placeholder:text-gray-400"
+                  class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
                 />
               </div>
               <VButton :loading="loading" class=":uno: shrink-0" @click="fetchSnippets">
@@ -171,7 +171,7 @@ onMounted(fetchSnippets);
           <template #start>
             <div class=":uno: flex min-w-0 items-center gap-3">
               <div
-                class=":uno: flex size-9 shrink-0 items-center justify-center rounded-base bg-gray-100 text-gray-500 transition-colors group-hover:bg-primary/10 group-hover:text-primary"
+                class=":uno: flex size-9 shrink-0 items-center justify-center rounded-base bg-surface-muted text-foreground-muted transition-colors group-hover:bg-primary-soft group-hover:text-primary"
               >
                 <MingcuteCopy2Line class=":uno: size-4" />
               </div>
@@ -187,13 +187,13 @@ onMounted(fetchSnippets);
                   <div class=":uno: flex min-w-0 flex-col gap-0.5 whitespace-normal">
                     <span
                       v-if="snippet.spec.description"
-                      class=":uno: truncate text-xs text-gray-500"
+                      class=":uno: truncate text-xs text-foreground-muted"
                       :title="snippet.spec.description"
                     >
                       {{ snippet.spec.description }}
                     </span>
                     <span
-                      class=":uno: truncate text-xs text-gray-500"
+                      class=":uno: truncate text-xs text-foreground-muted"
                       :title="getSnippetTextPreview(snippet.spec.content)"
                     >
                       {{ getSnippetTextPreview(snippet.spec.content) || '暂无内容预览' }}
@@ -206,7 +206,7 @@ onMounted(fetchSnippets);
           <template #end>
             <span
               v-if="snippet.metadata.creationTimestamp"
-              class=":uno: hidden whitespace-nowrap text-xs text-gray-500 md:inline"
+              class=":uno: hidden whitespace-nowrap text-xs text-foreground-muted md:inline"
             >
               创建于 {{ utils.date.format(snippet.metadata.creationTimestamp, 'YYYY-MM-DD') }}
             </span>

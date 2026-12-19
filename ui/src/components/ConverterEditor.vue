@@ -70,15 +70,15 @@ async function handleConvert(option: ConversionOption) {
 }
 </script>
 <template>
-  <div class=":uno: bg-white">
+  <div class=":uno: bg-surface">
     <div class=":uno: size-full flex flex-col items-center pt-20">
       <div>
         <h2 class=":uno: text-2xl font-medium">内容格式转换器</h2>
-        <p class=":uno: mt-4 text-sm text-gray-600">请选择你要转换的格式：</p>
+        <p class=":uno: mt-4 text-sm text-foreground-muted">请选择你要转换的格式：</p>
         <ul class=":uno: mt-4 space-y-2">
           <li v-for="option in converterOptions" :key="option.toType + option.fromType">
             <button
-              class=":uno: hover:border-primary w-96 border rounded-md p-2 text-sm text-gray-600 transition-all hover:text-gray-900"
+              class=":uno: hover:border-primary w-96 border rounded-md p-2 text-sm text-foreground-muted transition-all hover:text-foreground"
               @click="handleConvert(option)"
             >
               {{ option.label }}

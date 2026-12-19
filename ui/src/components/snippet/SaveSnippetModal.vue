@@ -178,9 +178,9 @@ onMounted(fetchSnippets);
     mount-to-body
     @close="emit('close')"
   >
-    <div class=":uno: mb-4 rounded-base border border-gray-100 bg-gray-50 px-3 py-2.5">
-      <div class=":uno: text-xs font-medium text-gray-500">选中内容</div>
-      <p class=":uno: mt-1 line-clamp-2 text-sm leading-6 text-gray-700">
+    <div class=":uno: mb-4 rounded-base border border-border bg-surface-subtle px-3 py-2.5">
+      <div class=":uno: text-xs font-medium text-foreground-muted">选中内容</div>
+      <p class=":uno: mt-1 line-clamp-2 text-sm leading-6 text-foreground-secondary">
         {{ contentPreview }}
       </p>
     </div>
@@ -209,14 +209,14 @@ onMounted(fetchSnippets);
 
       <div
         v-if="displayName.trim() && (loadingSnippets || matchingSnippets.length)"
-        class=":uno: mx-3 mb-3 overflow-hidden rounded-base border border-gray-200 bg-white"
+        class=":uno: mx-3 mb-3 overflow-hidden rounded-base border border-border bg-surface"
       >
         <div
-          class=":uno: border-b border-gray-100 bg-gray-50 px-3 py-2 text-xs font-medium text-gray-500"
+          class=":uno: border-b border-border bg-surface-subtle px-3 py-2 text-xs font-medium text-foreground-muted"
         >
           替换已有片段
         </div>
-        <p v-if="loadingSnippets" class=":uno: px-3 py-3 text-xs text-gray-500">
+        <p v-if="loadingSnippets" class=":uno: px-3 py-3 text-xs text-foreground-muted">
           正在加载已有片段…
         </p>
         <template v-else>
@@ -224,19 +224,19 @@ onMounted(fetchSnippets);
             v-for="snippet in matchingSnippets"
             :key="snippet.metadata.name"
             type="button"
-            class=":uno: flex w-full items-center gap-3 border-b border-gray-100 px-3 py-2.5 text-left last:border-b-0 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/20"
+            class=":uno: flex w-full items-center gap-3 border-b border-border px-3 py-2.5 text-left last:border-b-0 hover:bg-surface-hover-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-soft"
             :aria-label="`用当前选区替换「${snippet.spec.displayName}」`"
             @click="requestReplace(snippet)"
           >
             <span class=":uno: min-w-0 flex-1">
-              <span class=":uno: block truncate text-sm font-medium text-gray-900">
+              <span class=":uno: block truncate text-sm font-medium text-foreground">
                 {{ snippet.spec.displayName }}
               </span>
-              <span class=":uno: block truncate text-xs leading-5 text-gray-500">
+              <span class=":uno: block truncate text-xs leading-5 text-foreground-muted">
                 {{ snippet.spec.description || getSnippetTextPreview(snippet.spec.content, 60) }}
               </span>
             </span>
-            <span class=":uno: shrink-0 text-xs font-medium text-gray-700">替换</span>
+            <span class=":uno: shrink-0 text-xs font-medium text-foreground-secondary">替换</span>
           </button>
         </template>
       </div>
@@ -255,7 +255,7 @@ onMounted(fetchSnippets);
       />
     </FormKit>
 
-    <p class=":uno: mt-3 text-xs leading-5 text-gray-500">
+    <p class=":uno: mt-3 text-xs leading-5 text-foreground-muted">
       保存的是选中内容的当前快照，不会删除或替换文章中的原内容。
     </p>
 
