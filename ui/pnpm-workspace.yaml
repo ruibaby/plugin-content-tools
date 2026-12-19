@@ -1,3 +1,5 @@
+blockExoticSubdeps: false
+
 allowBuilds:
   core-js: true
   vue-demi: true

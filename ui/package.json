@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@halo-dev/api-client": "^2.26.0",
-    "@halo-dev/components": "^2.26.0",
+    "@halo-dev/components": "https://pkg.pr.new/halo-dev/halo/@halo-dev/components@f8471ae",
     "@halo-dev/richtext-editor": "2.26.0",
     "@halo-dev/ui-shared": "^2.26.0",
     "@joplin/turndown-plugin-gfm": "^1.0.64",
@@ -38,12 +38,12 @@
     "markdown-it-anchor": "^9.2.0",
     "pinyin-pro": "^3.29.5",
     "turndown": "^7.2.4",
-    "vue": "^3.5.41",
+    "vue": "^3.5.47",
     "vue-reactive-queue": "^0.0.1",
-    "vue-router": "~5.1.0"
+    "vue-router": "~5.6.1"
   },
   "devDependencies": {
-    "@halo-dev/ui-plugin-bundler-kit": "^2.26.0",
+    "@halo-dev/ui-plugin-bundler-kit": "https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@f8471ae",
     "@iconify-json/mingcute": "^1.2.8",
     "@rushstack/eslint-patch": "^1.16.1",
     "@tsconfig/node20": "^20.1.9",
