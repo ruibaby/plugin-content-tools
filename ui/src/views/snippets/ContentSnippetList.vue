@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import type { ContentSnippet } from '@/api';
 import { contentSnippetApiClient } from '@/api';
+import SearchInput from '@/components/SearchInput.vue';
 import { getSnippetTextPreview } from '@/utils/snippet';
 import {
   Dialog,
   IconAddCircle,
-  IconRefreshLine,
-  IconSearch,
   Toast,
   VButton,
   VCard,
@@ -15,8 +14,10 @@ import {
   VEntity,
   VEntityContainer,
   VEntityField,
+  VListToolbar,
   VLoading,
   VPageHeader,
+  VPageShell,
 } from '@halo-dev/components';
 import { utils } from '@halo-dev/ui-shared';
 import { computed, onMounted, ref } from 'vue';
@@ -98,55 +99,34 @@ onMounted(fetchSnippets);
 </script>
 
 <template>
-  <VPageHeader title="内容片段">
-    <template #icon>
-      <MingcuteCopy2Line />
-    </template>
-    <template #actions>
-      <VButton type="secondary" @click="handleCreate">
+  <VPageShell>
+    <template #header>
+      <VPageHeader title="内容片段">
         <template #icon>
-          <IconAddCircle />
+          <MingcuteCopy2Line />
         </template>
-        新建片段
-      </VButton>
+        <template #actions>
+          <VButton color="primary" @click="handleCreate">
+            <template #icon>
+              <IconAddCircle />
+            </template>
+            新建片段
+          </VButton>
+        </template>
+      </VPageHeader>
     </template>
-  </VPageHeader>
 
-  <div class=":uno: m-0 md:m-4">
-    <VCard :body-class="['!p-0']">
-      <template #header>
-        <div class=":uno: w-full bg-surface-subtle px-4 py-4">
-          <div class=":uno: flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h2 class=":uno: text-base font-medium text-foreground">全部片段</h2>
-              <p class=":uno: mt-1 text-xs text-foreground-muted">
-                {{
-                  keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段`
-                }}
-              </p>
-            </div>
-            <div class=":uno: flex items-center gap-2">
-              <div
-                class=":uno: flex h-9 min-w-0 flex-1 items-center gap-2 rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm lg:w-72 lg:flex-none"
-              >
-                <IconSearch class=":uno: size-4 shrink-0 text-foreground-subtle" />
-                <input
-                  v-model="keyword"
-                  type="text"
-                  aria-label="搜索内容片段"
-                  placeholder="搜索名称或描述"
-                  class=":uno: h-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
-                />
-              </div>
-              <VButton :loading="loading" class=":uno: shrink-0" @click="fetchSnippets">
-                <template #icon>
-                  <IconRefreshLine />
-                </template>
-                刷新
-              </VButton>
-            </div>
-          </div>
-        </div>
+    <VCard flush>
+      <template #toolbar>
+        <VListToolbar :refreshing="loading" @refresh="fetchSnippets">
+          <template #search>
+            <SearchInput
+              id="content-snippet-search"
+              v-model="keyword"
+              placeholder="搜索名称或描述"
+            />
+          </template>
+        </VListToolbar>
       </template>
 
       <VLoading v-if="loading" />
@@ -162,7 +142,7 @@ onMounted(fetchSnippets);
       >
         <template #actions>
           <VButton v-if="keyword" @click="keyword = ''">清除搜索</VButton>
-          <VButton v-else type="secondary" @click="handleCreate">新建片段</VButton>
+          <VButton v-else color="primary" @click="handleCreate">新建片段</VButton>
         </template>
       </VEmpty>
 
@@ -217,6 +197,12 @@ onMounted(fetchSnippets);
           </template>
         </VEntity>
       </VEntityContainer>
+
+      <template v-if="!loading" #footer>
+        <div class=":uno: text-xs text-foreground-muted">
+          {{ keyword ? `${filteredSnippets.length} 个匹配结果` : `共 ${snippets.length} 个片段` }}
+        </div>
+      </template>
     </VCard>
-  </div>
+  </VPageShell>
 </template>

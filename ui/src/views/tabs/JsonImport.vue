@@ -4,6 +4,8 @@ import { consoleApiClient, type Attachment, type PostRequest } from '@halo-dev/a
 import {
   VAlert,
   VButton,
+  VCard,
+  VEmpty,
   VEntity,
   VEntityContainer,
   VEntityField,
@@ -401,11 +403,11 @@ function handleClearImages() {
 const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', true);
 </script>
 <template>
-  <div>
-    <div v-if="showAlert" class=":uno: mb-5 w-full lg:w-1/2">
+  <div class=":uno: p-4">
+    <div v-if="showAlert" class=":uno: mb-4">
       <VAlert title="提示" @close="showAlert = false">
         <template #description>
-          <ul class=":uno: ml-2 list-disc list-inside space-y-1">
+          <ul class=":uno: m-0 list-disc list-outside space-y-1 pl-4">
             <li>仅支持通过此插件导出的 JSON 格式文章，也支持导入包含 JSON 和图片的 ZIP 文件。</li>
             <li>如果 ZIP 已经提前解压，可以额外选择图片文件夹作为图片来源。</li>
             <li>
@@ -421,7 +423,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
         </template>
       </VAlert>
     </div>
-    <VSpace>
+    <VSpace wrap>
       <VButton :disabled="isBusy" @click="fileInput?.click()">选择 JSON 或 ZIP 文件</VButton>
       <VButton :disabled="isBusy" @click="imageInput?.click()">选择图片文件夹</VButton>
       <VButton v-if="tasks.length > 0" :disabled="isBusy" @click="clear"> 清空文件 </VButton>
@@ -457,8 +459,8 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
     </div>
 
     <div v-if="tasks.length > 0" class=":uno: mt-5 space-y-4">
-      <div class=":uno: flex items-center justify-between">
-        <div class=":uno: h-7 flex items-center gap-3 text-sm text-foreground-muted">
+      <div class=":uno: flex flex-wrap items-center justify-between gap-3">
+        <div class=":uno: min-h-7 flex flex-wrap items-center gap-3 text-sm text-foreground-muted">
           <span>
             总计: <b class=":uno: text-foreground">{{ tasks.length }}</b>
           </span>
@@ -488,7 +490,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
             重试所有
           </VButton>
           <VButton
-            type="secondary"
+            color="primary"
             :loading="isBusy"
             :disabled="stats.pending === 0"
             @click="resume"
@@ -498,7 +500,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
         </VSpace>
       </div>
 
-      <div class=":uno: rounded-base overflow-hidden border">
+      <VCard variant="soft" flush>
         <VEntityContainer>
           <VEntity v-for="task in tasks" :key="task.id">
             <template #start>
@@ -518,7 +520,7 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
                 <template #description>
                   <MingcuteLoading3Fill
                     v-if="task.status === 'running'"
-                    class=":uno: animate-spin"
+                    class=":uno: animate-content-tools-spin"
                   />
                   <MingcuteCheckCircleFill
                     v-else-if="task.status === 'fulfilled'"
@@ -540,11 +542,9 @@ const showAlert = useSessionStorage('plugin:content-tools:json-import-alert', tr
             </template>
           </VEntity>
         </VEntityContainer>
-      </div>
+      </VCard>
     </div>
 
-    <div v-else class=":uno: h-64 flex items-center justify-center text-sm text-foreground-muted">
-      请选择要导入的 JSON 或 ZIP 文件
-    </div>
+    <VEmpty v-else size="sm" title="尚未选择文件" message="选择 JSON 或 ZIP 文件后开始导入" />
   </div>
 </template>

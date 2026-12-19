@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { contentSnippetApiClient, type ContentSnippet } from '@/api';
 import { consoleApiClient } from '@halo-dev/api-client';
-import { IconSave, Toast, VButton, VCard, VLoading, VPageHeader } from '@halo-dev/components';
+import {
+  IconSave,
+  Toast,
+  VButton,
+  VCard,
+  VLoading,
+  VPageHeader,
+  VPageShell,
+} from '@halo-dev/components';
 import { ExtensionsKit, RichTextEditor, VueEditor } from '@halo-dev/richtext-editor';
 import { utils } from '@halo-dev/ui-shared';
 import { isAxiosError, type AxiosRequestConfig } from 'axios';
@@ -26,7 +34,6 @@ const initialContent = ref('');
 const snippet = shallowRef<ContentSnippet>();
 
 const editor = shallowRef<VueEditor>();
-const titleInputRef = ref<HTMLInputElement>();
 
 const canManageAttachments = computed(() => utils.permission.has(['system:attachments:manage']));
 
@@ -94,7 +101,7 @@ async function handleSave() {
 
   if (!displayName) {
     Toast.warning('请输入片段名称');
-    titleInputRef.value?.focus();
+    document.getElementById('snippet-name')?.focus();
     return;
   }
 
@@ -191,7 +198,7 @@ onMounted(async () => {
 
   nextTick(() => {
     if (!isEdit.value) {
-      titleInputRef.value?.focus();
+      document.getElementById('snippet-name')?.focus();
     }
   });
 });
@@ -202,68 +209,46 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <VPageHeader :title="isEdit ? '编辑内容片段' : '新建内容片段'">
-    <template #icon>
-      <MingcuteCopy2Line />
-    </template>
-    <template #actions>
-      <VButton @click="handleBack">返回</VButton>
-      <VButton type="secondary" :loading="saving" :disabled="loading" @click="handleSave">
+  <VPageShell>
+    <template #header>
+      <VPageHeader :title="isEdit ? '编辑内容片段' : '新建内容片段'">
         <template #icon>
-          <IconSave />
+          <MingcuteCopy2Line />
         </template>
-        保存
-      </VButton>
+        <template #actions>
+          <VButton @click="handleBack">返回</VButton>
+          <VButton color="primary" :loading="saving" :disabled="loading" @click="handleSave">
+            <template #icon>
+              <IconSave />
+            </template>
+            保存
+          </VButton>
+        </template>
+      </VPageHeader>
     </template>
-  </VPageHeader>
 
-  <div class=":uno: m-0 md:m-4">
-    <VCard :body-class="['!p-0']">
+    <VCard flush>
       <section class=":uno: px-4 py-5 sm:px-6" aria-labelledby="snippet-basic-info">
         <h2 id="snippet-basic-info" class=":uno: text-sm font-medium text-foreground">基本信息</h2>
         <div class=":uno: mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div>
-            <label
-              for="snippet-name"
-              class=":uno: mb-2 block text-sm font-medium text-foreground-secondary"
-            >
-              片段名称
-            </label>
-            <div
-              class=":uno: flex h-9 items-center rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
-            >
-              <input
-                id="snippet-name"
-                ref="titleInputRef"
-                v-model="form.displayName"
-                type="text"
-                maxlength="100"
-                placeholder="输入一个容易识别的名称"
-                class=":uno: h-full w-full border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
-              />
-            </div>
-          </div>
-          <div>
-            <label
-              for="snippet-description"
-              class=":uno: mb-2 block text-sm font-medium text-foreground-secondary"
-            >
-              片段描述
-              <span class=":uno: ml-1 font-normal text-foreground-muted">（可选）</span>
-            </label>
-            <div
-              class=":uno: flex h-9 items-center rounded-base border border-border-strong bg-surface px-3 transition-all focus-within:border-primary focus-within:shadow-sm"
-            >
-              <input
-                id="snippet-description"
-                v-model="form.description"
-                type="text"
-                maxlength="500"
-                placeholder="说明片段的用途，方便搜索和识别"
-                class=":uno: h-full w-full border-none bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-foreground-subtle"
-              />
-            </div>
-          </div>
+          <FormKit
+            id="snippet-name"
+            v-model="form.displayName"
+            type="text"
+            name="displayName"
+            label="片段名称"
+            placeholder="输入一个容易识别的名称"
+            :maxlength="100"
+          />
+          <FormKit
+            id="snippet-description"
+            v-model="form.description"
+            type="text"
+            name="description"
+            label="片段描述（可选）"
+            placeholder="说明片段的用途，方便搜索和识别"
+            :maxlength="500"
+          />
         </div>
       </section>
 
@@ -280,5 +265,5 @@ onBeforeUnmount(() => {
         </div>
       </section>
     </VCard>
-  </div>
+  </VPageShell>
 </template>

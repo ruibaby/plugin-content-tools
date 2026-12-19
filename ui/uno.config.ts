@@ -2,6 +2,7 @@ import presetHaloDesignTokens from '@halo-dev/design-tokens/unocss';
 import { defineConfig, presetWind4, transformerCompileClass } from 'unocss';
 
 const wind4 = presetWind4({
+  variablePrefix: 'content-tools-',
   dark: {
     dark: '[data-theme="dark"]',
   },
@@ -22,10 +23,19 @@ for (const preflight of wind4.preflights ?? []) {
 }
 
 export default defineConfig({
+  theme: {
+    animation: {
+      keyframes: {
+        'content-tools-spin': '{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
+      },
+    },
+  },
   presets: [wind4, presetHaloDesignTokens({ preset: 'wind4' })],
   outputToCssLayers: {
     cssLayerName: (layer) =>
-      layer === 'default' ? 'content-tools.utilities' : `content-tools.${layer}`,
+      layer === 'default'
+        ? 'halo-plugins.content-tools.utilities'
+        : `halo-plugins.content-tools.${layer}`,
   },
   transformers: [transformerCompileClass()],
 });

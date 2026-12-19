@@ -1,3 +1,7 @@
+// Host 2.28 declares the same order; import this first so early-injected
+// plugin CSS registers its layers in the same position.
+// organize-imports-ignore
+import './styles/layers.css';
 import { consoleApiClient, type ListedPost } from '@halo-dev/api-client';
 import { Dialog, VDropdownDivider, VDropdownItem, VLoading } from '@halo-dev/components';
 import { definePlugin, utils } from '@halo-dev/ui-shared';
