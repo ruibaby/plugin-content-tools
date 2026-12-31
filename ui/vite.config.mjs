@@ -1,6 +1,6 @@
 import { viteConfig } from '@halo-dev/ui-plugin-bundler-kit/vite';
+import vueJsx from '@vitejs/plugin-vue-jsx';
 import path from 'node:path';
-import UnoCSS from 'unocss/vite';
 import Icons from 'unplugin-icons/vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
@@ -17,10 +17,7 @@ export default viteConfig({
       Icons({
         compiler: 'vue3',
       }),
-      UnoCSS({
-        configFile: './uno.config.ts',
-        mode: "vue-scoped"
-      }),
+      vueJsx(),
       nodePolyfills(),
     ],
   },

@@ -1,0 +1,36 @@
+@layer halo-plugins.content-tools.modules {
+  .outerClass {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .outerClass {
+      width: auto !important;
+    }
+  }
+
+  .clearButton {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-inline: var(--ui-control-padding-x-xs);
+    background-color: var(--ui-color-surface);
+    cursor: pointer;
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .clearButton:hover {
+    background-color: var(--ui-color-surface-subtle);
+  }
+
+  .clearIcon {
+    width: var(--ui-control-icon-size-xs);
+    height: var(--ui-control-icon-size-xs);
+    color: var(--ui-color-foreground-muted);
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .clearIcon:hover {
+    color: var(--ui-color-foreground-secondary);
+  }
+}

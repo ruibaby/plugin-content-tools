@@ -18,7 +18,7 @@ export async function openSnippetPicker(editor: Editor, range?: Range, initialKe
   const currentRequestId = ++requestId;
 
   try {
-    const { default: SnippetPickerModal } = await import('./SnippetPickerModal.vue');
+    const { default: SnippetPickerModal } = await import('./SnippetPickerModal');
 
     if (currentRequestId !== requestId) {
       return;

@@ -1,6 +1,5 @@
 // Host 2.28 declares the same order; import this first so early-injected
 // plugin CSS registers its layers in the same position.
-// organize-imports-ignore
 import './styles/layers.css';
 import { consoleApiClient, type ListedPost } from '@halo-dev/api-client';
 import { Dialog, VDropdownDivider, VDropdownItem, VLoading } from '@halo-dev/components';
@@ -20,7 +19,7 @@ export default definePlugin({
       route: {
         path: 'post-import',
         name: 'PostImport',
-        component: () => import('./views/PostImport.vue'),
+        component: () => import('./views/PostImport'),
         meta: {
           title: '文章导入',
           description: '导入文章到 Halo',
@@ -39,7 +38,7 @@ export default definePlugin({
       route: {
         path: 'content-snippets',
         name: 'ContentSnippets',
-        component: () => import('./views/snippets/ContentSnippetList.vue'),
+        component: () => import('./views/snippets/ContentSnippetList'),
         meta: {
           title: '内容片段',
           description: '管理可复用的内容片段',
@@ -58,7 +57,7 @@ export default definePlugin({
       route: {
         path: 'content-snippets/create',
         name: 'ContentSnippetCreate',
-        component: () => import('./views/snippets/ContentSnippetEditor.vue'),
+        component: () => import('./views/snippets/ContentSnippetEditor'),
         meta: {
           title: '新建内容片段',
           permissions: ['*'],
@@ -70,7 +69,7 @@ export default definePlugin({
       route: {
         path: 'content-snippets/:name/edit',
         name: 'ContentSnippetEdit',
-        component: () => import('./views/snippets/ContentSnippetEditor.vue'),
+        component: () => import('./views/snippets/ContentSnippetEditor'),
         meta: {
           title: '编辑内容片段',
           permissions: ['*'],
@@ -108,7 +107,7 @@ export default definePlugin({
           displayName: '内容格式转换器',
           logo: '/plugins/content-tools/assets/icon.svg',
           component: defineAsyncComponent({
-            loader: () => import('./components/ConverterEditor.vue'),
+            loader: () => import('./components/ConverterEditor'),
             loadingComponent: VLoading,
           }),
           rawType: content.rawType || 'html',
@@ -167,7 +166,7 @@ export default definePlugin({
         {
           priority: 23,
           component: defineAsyncComponent({
-            loader: () => import('./components/PostExportDropdownItem.vue'),
+            loader: () => import('./components/PostExportDropdownItem'),
             loadingComponent: h(VDropdownItem, { disabled: true }, '加载中'),
           }),
           permissions: ['*'],
@@ -212,7 +211,7 @@ export default definePlugin({
           priority: 25,
           permissions: ['*'],
           component: defineAsyncComponent({
-            loader: () => import('./components/PostCloneDropdownItem.vue'),
+            loader: () => import('./components/PostCloneDropdownItem'),
             loadingComponent: h(VDropdownItem, { disabled: true }, '加载中'),
           }),
           props: {

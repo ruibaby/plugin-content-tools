@@ -3,7 +3,7 @@ import TurndownService, {
   type Options,
   type ReplacementFunction,
 } from 'turndown';
-// @ts-ignore
+// @ts-expect-error @joplin/turndown-plugin-gfm does not ship type declarations
 import { strikethrough, tables, taskListItems } from '@joplin/turndown-plugin-gfm';
 
 function languageCodeBlock(turndownService: TurndownService) {

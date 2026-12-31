@@ -1,0 +1,61 @@
+@layer halo-plugins.content-tools.modules {
+  .basicSection {
+    padding: 1.25rem 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .basicSection {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .sectionTitle {
+    font-size: var(--ui-control-font-size-md);
+    line-height: var(--ui-control-line-height-md);
+    font-weight: 500;
+    color: var(--ui-color-foreground);
+  }
+
+  .formGrid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .formGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .contentHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--ui-color-border);
+    border-bottom: 1px solid var(--ui-color-border);
+    background-color: var(--ui-color-surface-subtle);
+  }
+
+  @media (min-width: 640px) {
+    .contentHeader {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .hint {
+    font-size: var(--ui-control-font-size-xs);
+    line-height: var(--ui-control-line-height-xs);
+    color: var(--ui-color-foreground-muted);
+  }
+
+  .editorContainer {
+    height: calc(100dvh - 22rem);
+    min-height: 400px;
+  }
+}

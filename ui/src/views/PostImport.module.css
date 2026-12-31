@@ -1,0 +1,13 @@
+@layer halo-plugins.content-tools.modules {
+  .card {
+    max-width: 64rem;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .content {
+    background-color: var(--ui-color-surface);
+  }
+}

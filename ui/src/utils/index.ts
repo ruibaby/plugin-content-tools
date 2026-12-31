@@ -29,15 +29,13 @@ export async function downloadContentWithImages(
 
   zip.file(`${filename}.${extension}`, content);
 
-  if (images.length > 0) {
-    for (const image of images) {
-      if (image.path) {
-        const normalizedPath = image.path.startsWith('/') ? image.path.slice(1) : image.path;
-        zip.file(normalizedPath, image.blob);
-      } else {
-        const uploadFolder = zip.folder('upload');
-        uploadFolder?.file(image.filename, image.blob);
-      }
+  for (const image of images) {
+    if (image.path) {
+      const normalizedPath = image.path.startsWith('/') ? image.path.slice(1) : image.path;
+      zip.file(normalizedPath, image.blob);
+    } else {
+      const uploadFolder = zip.folder('upload');
+      uploadFolder?.file(image.filename, image.blob);
     }
   }
 
