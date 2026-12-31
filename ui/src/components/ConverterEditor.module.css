@@ -1,0 +1,51 @@
+@layer halo-plugins.content-tools.modules {
+  .root {
+    background-color: var(--ui-color-surface);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding-top: 5rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 500;
+  }
+
+  .description {
+    margin-top: 1rem;
+    font-size: var(--ui-control-font-size-md);
+    line-height: var(--ui-control-line-height-md);
+    color: var(--ui-color-foreground-muted);
+  }
+
+  .options {
+    margin-top: 1rem;
+  }
+
+  .options > * + * {
+    margin-block-start: 0.5rem;
+  }
+
+  .option {
+    width: 24rem;
+    padding: 0.5rem;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius);
+    font-size: var(--ui-control-font-size-md);
+    line-height: var(--ui-control-line-height-md);
+    color: var(--ui-color-foreground-muted);
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .option:hover {
+    border-color: var(--ui-color-primary);
+    color: var(--ui-color-foreground);
+  }
+}

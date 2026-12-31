@@ -1,0 +1,80 @@
+@layer halo-plugins.content-tools.modules {
+  .modalBody {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 !important;
+  }
+
+  .layout {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .formSection {
+    flex-shrink: 0;
+    padding: 1rem;
+  }
+
+  .formGrid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .formGrid > :global(.formkit-outer) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  @media (min-width: 640px) {
+    .formGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .editorSection {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0;
+    border-top: 1px solid var(--ui-color-border);
+  }
+
+  .editorHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    background-color: var(--ui-color-surface-subtle);
+  }
+
+  .editorTitle {
+    font-size: var(--ui-control-font-size-md);
+    line-height: var(--ui-control-line-height-md);
+    font-weight: 500;
+    color: var(--ui-color-foreground);
+  }
+
+  .editorHint {
+    display: none;
+    font-size: var(--ui-control-font-size-xs);
+    line-height: var(--ui-control-line-height-xs);
+    color: var(--ui-color-foreground-muted);
+  }
+
+  @media (min-width: 640px) {
+    .editorHint {
+      display: block;
+    }
+  }
+
+  .editorContainer {
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+}

@@ -1,5 +1,5 @@
 import { openSnippetPicker } from '@/components/snippet/openSnippetPicker';
-import SaveSnippetBubbleItem from '@/components/snippet/SaveSnippetBubbleItem.vue';
+import SaveSnippetBubbleItem from '@/components/snippet/SaveSnippetBubbleItem';
 import { insertContentSnippet } from '@/utils/snippet';
 import {
   findSnippetCommandMatches,

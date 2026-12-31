@@ -13,7 +13,7 @@ tasks.register('pnpmBuild', PnpmTask) {
     inputs.dir(layout.projectDirectory.dir('src'))
     inputs.files(fileTree(
         dir: layout.projectDirectory,
-        includes: ['*.cjs', '*.ts', '*.js', '*.mjs', '*.json', '*.yaml']))
+        includes: ['*.ts', '*.js', '*.mjs', '*.json', '*.yaml', '.oxlintrc.json', '.oxfmtrc.json']))
     outputs.dir(layout.buildDirectory.dir('dist'))
 }
 
@@ -24,8 +24,24 @@ tasks.register('pnpmCheck', PnpmTask) {
     dependsOn tasks.named('pnpmInstall')
 }
 
+tasks.register('pnpmLint', PnpmTask) {
+    group = 'verification'
+    description = 'Run Oxlint for the UI project using pnpm'
+    args = ['lint']
+    dependsOn tasks.named('pnpmInstall')
+}
+
+tasks.register('pnpmFormatCheck', PnpmTask) {
+    group = 'verification'
+    description = 'Check UI formatting using Oxfmt'
+    args = ['format:check']
+    dependsOn tasks.named('pnpmInstall')
+}
+
 tasks.named('check') {
     dependsOn tasks.named('pnpmCheck')
+    dependsOn tasks.named('pnpmLint')
+    dependsOn tasks.named('pnpmFormatCheck')
 }
 
 tasks.named('assemble') {

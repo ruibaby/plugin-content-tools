@@ -1,0 +1,87 @@
+@layer halo-plugins.content-tools.modules {
+  .footer {
+    font-size: var(--ui-control-font-size-xs);
+    line-height: var(--ui-control-line-height-xs);
+    color: var(--ui-color-foreground-muted);
+  }
+
+  .rowStart {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .iconBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--ui-control-height-lg);
+    height: var(--ui-control-height-lg);
+    border-radius: var(--ui-radius);
+    background-color: var(--ui-color-surface-muted);
+    color: var(--ui-color-foreground-muted);
+    transition:
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  :global(.group):hover .iconBox {
+    background-color: var(--ui-color-primary-soft);
+    color: var(--ui-color-primary);
+  }
+
+  .icon {
+    width: var(--ui-control-icon-size-xs);
+    height: var(--ui-control-icon-size-xs);
+  }
+
+  .field {
+    min-width: 0;
+    max-width: calc(100vw - 11rem);
+  }
+
+  @media (min-width: 640px) {
+    .field {
+      max-width: 20rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .field {
+      max-width: 36rem;
+    }
+  }
+
+  .descriptionWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .previewText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--ui-control-font-size-xs);
+    line-height: var(--ui-control-line-height-xs);
+    color: var(--ui-color-foreground-muted);
+  }
+
+  .createdAt {
+    display: none;
+    white-space: nowrap;
+    font-size: var(--ui-control-font-size-xs);
+    line-height: var(--ui-control-line-height-xs);
+    color: var(--ui-color-foreground-muted);
+  }
+
+  @media (min-width: 768px) {
+    .createdAt {
+      display: inline;
+    }
+  }
+}
